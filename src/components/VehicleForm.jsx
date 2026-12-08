@@ -1,6 +1,12 @@
 import React from "react";
 import { Box, TextField, Button } from "@mui/material";
-const VehicleForm = ({ vehicleData, setVehicleData,onAddBtn }) => {
+const VehicleForm = ({
+  vehicleData,
+  setVehicleData,
+  onAddBtn,
+  editBtnClick,
+  editId,
+}) => {
   return (
     <Box>
       <Box className="bg-white p-6 rounded-xl shadow-sm mt-8">
@@ -25,7 +31,6 @@ const VehicleForm = ({ vehicleData, setVehicleData,onAddBtn }) => {
               setVehicleData({ ...vehicleData, vehicleNumber: e.target.value })
             }
             label="Vehicle Number"
-           
             placeholder="Enter the Vehicle Number"
             fullWidth
           />
@@ -62,8 +67,8 @@ const VehicleForm = ({ vehicleData, setVehicleData,onAddBtn }) => {
         </Box>
 
         <Box className="flex justify-center">
-          <Button onClick={onAddBtn}
-            //   onClick={editId ? editBtnClick : onAddBtnClick}
+          <Button
+            onClick={editId ? editBtnClick : onAddBtn}
             variant="contained"
             sx={{
               backgroundColor: "darkblue",
@@ -72,8 +77,7 @@ const VehicleForm = ({ vehicleData, setVehicleData,onAddBtn }) => {
               py: 1,
             }}
           >
-            Add
-            {/* {editId ? "Update Student" : "Add Student"} */}
+            {editId ? "Edit Vehicle" : "Add Vehicle"}
           </Button>
         </Box>
       </Box>
@@ -82,18 +86,3 @@ const VehicleForm = ({ vehicleData, setVehicleData,onAddBtn }) => {
 };
 
 export default VehicleForm;
-
-// Field	Test Data
-// Vehicle Name	Swift Dzire
-// Brand	Maruti Suzuki
-// Model	Dzire VXI 2022
-// Registration Number	KL01AB1234
-// Price	650000
-
-// Another test entry:
-// Field	Test Data
-// Vehicle Name	Hyundai Creta
-// Brand	Hyundai
-// Model	Creta SX 2023
-// Registration Number	KL07CD5678
-// Price	1250000
